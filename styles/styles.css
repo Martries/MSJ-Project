@@ -1098,30 +1098,6 @@ color: #fff;
 
 /* Speakers page */
 
-/* Style for the toggle headings */
-.toggle-heading {
-    font-size: 1.5rem;
-    font-weight: bold;
-    display: inline-block;
-    padding: 10px 20px;
-    border: 2px solid #000;
-    cursor: pointer;
-    margin: 20px auto;
-    text-align: center;
-    width: auto;
-    transition: background-color 0.3s;
-}
-
-.toggle-heading:hover {
-    background-color: #f0f0f0;
-}
-
-/* Add any additional styles to your speakers container as needed */
-.speakers-container {
-    display: none; /* Initially hidden */
-}
-
-
 .speaker-background {
     background: url('/images/Speakers1_photo.jpeg') repeat center center fixed;
     background-size: cover;

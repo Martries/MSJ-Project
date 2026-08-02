@@ -1,52 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Footer from "../../components/Footer";
-import listingData from "@/data/speakers-listing.json";
-
-/* eslint-disable @next/next/no-img-element */
+import SpeakersContent from "./SpeakersContent";
 
 export const metadata: Metadata = {
   title: "Speakers",
   alternates: { canonical: "/speakers" },
 };
-
-type Card = { photo: string; alt: string; name: string; designation: string; href: string };
-type Group = { key: string; toggleHeading: string | null; pageTitle: string; cards: Card[] };
-
-const listing = listingData as Group[];
-
-function SpeakerGrid({ group }: { group: Group }) {
-  return (
-    <>
-      {group.toggleHeading ? (
-        <h2 id={`toggle-${group.key}`} className="toggle-heading">
-          {group.toggleHeading}
-        </h2>
-      ) : null}
-      <section className="bg-light py-5 speakers-section">
-        <div className="container text-center">
-          <div className="speaker-background" id="speakers-portfolio">
-            <div className="speaker-overlay">
-              <h2 className="page-title">{group.pageTitle}</h2>
-              <div className="speakers-container">
-                {group.cards.map((c) => (
-                  <div className="speaker" key={c.href}>
-                    <img src={c.photo} alt={c.alt} />
-                    <h2 className="speaker-name">{c.name}</h2>
-                    <p className="speaker-designation">{c.designation}</p>
-                    <Link href={c.href} className="view-more page-loader">
-                      View More
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
 
 export default function SpeakersPage() {
   return (
@@ -86,9 +45,7 @@ export default function SpeakersPage() {
         </div>
       </section>
 
-      {listing.map((group) => (
-        <SpeakerGrid key={group.key} group={group} />
-      ))}
+      <SpeakersContent />
 
       <Footer />
     </>
