@@ -1471,6 +1471,11 @@ div.t-heading{
             object-fit: cover;
             border-radius: 10px;
         }
+        .workshops-section .workshop-flyer {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
         .workshop-info {
             display: flex;
             flex-direction: column;
@@ -1595,6 +1600,27 @@ div.t-heading{
         }
         .agenda-table tr:nth-child(even) td {
             background: #f8fafc;
+        }
+        .sickle-cell-workshop-speakers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 575px) {
+            .sickle-cell-workshop-modal .agenda-table th,
+            .sickle-cell-workshop-modal .agenda-table td {
+                padding: 8px 6px;
+                overflow-wrap: anywhere;
+            }
+            .sickle-cell-workshop-modal .agenda-table th:first-child {
+                width: 24%;
+            }
+            .sickle-cell-workshop-modal .agenda-table th:last-child {
+                width: 32%;
+            }
+            .sickle-cell-workshop-speakers {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* ===== Speakers ===== */
@@ -1732,6 +1758,9 @@ div.t-heading{
     height: 160px;
     object-fit: cover;
     border-radius: 8px;
+}
+.conference-modal-images img[src$="/speaker-at-lectern.webp"] {
+    object-position: center 22%;
 }
 .modal-body p {
     font-size: 0.93rem;
