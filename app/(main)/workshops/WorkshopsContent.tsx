@@ -5,11 +5,27 @@ import Modal from "react-bootstrap/Modal";
 
 /* eslint-disable @next/next/no-img-element */
 
-/**
- * Workshops page body. The original used Bootstrap's data-bs-toggle modals; here
- * the four "Read More" modals are driven by react-bootstrap <Modal> (no
- * bootstrap.js / jQuery). Content is reproduced verbatim from workshops.html.
- */
+const conference = {
+  title: "MSJ at the Cancer Innovation & Future Leaders Conference 2026",
+  category: "Science Communication",
+  date: "21st October 2026 — Colchester, United Kingdom",
+};
+
+const conferenceImagePath = "/images/workshops/cancer-conference-2026/";
+const conferencePhotos = [
+  {
+    file: "case-study-session.webp",
+    alt: "Conference audience facing a case-study slide in the auditorium",
+  },
+  { file: "conference-group.webp", alt: "Three people posing in front of the conference banners" },
+  {
+    file: "presenters-on-stage.webp",
+    alt: "Two presenters standing at the front of the conference room",
+  },
+  { file: "speaker-at-lectern.webp", alt: "Speaker at the lectern beside the conference banners" },
+  { file: "conference-presentation.webp", alt: "Presenter gesturing beside the lectern" },
+];
+
 export default function WorkshopsContent() {
   const [show, setShow] = useState<number | null>(null);
   const close = () => setShow(null);
@@ -34,40 +50,26 @@ export default function WorkshopsContent() {
           <div className="section-divider"></div>
 
           <div className="past-workshop-card">
-            <div style={{ gridColumn: "1 / -1", width: "100%" }}>
-              <img
-                src="/images/workshops/ss_updated_flier.jpeg"
-                alt="Sickle Cell Disease Workshop Flyer"
-                style={{ width: "100%", borderRadius: "10px", objectFit: "cover" }}
-              />
+            <div className="workshop-images">
+              {conferencePhotos.slice(0, 3).map(({ file, alt }) => (
+                <img key={file} src={conferenceImagePath + file} alt={alt} />
+              ))}
             </div>
-          </div>
-          <div className="workshop-info">
-            <span className="workshop-tag" style={{ background: "#d1fae5", color: "#065f46" }}>
-              18th June 2026
-            </span>
-            <h3>
-              A Public Engagement Workshop on Sickle Cell Disease in African Communities
-            </h3>
-            <p className="workshop-date">
-              Thursday, 18th June 2026 — 8:00 AM – 11:30 AM (BST) — Online via Zoom
-            </p>
-            <p>
-              A space for meaningful dialogue between lived experience and scientific expertise
-              on Sickle Cell Disease in African communities. Speakers include Dr. Siana Nkya,
-              Dr. Mohamed Zahir and Arafa Salim.
-            </p>
-            <button className="workshop-btn" onClick={() => setShow(4)}>
-              Read More
-            </button>
-            <a
-              className="workshop-btn"
-              href="https://youtube.com/playlist?list=PLN5ZoNe-sgzk&si=4b_KcpP2oj1JMG-m"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Watch Session Videos
-            </a>
+            <div className="workshop-info">
+              <span className="workshop-tag">{conference.category}</span>
+              <h3>{conference.title}</h3>
+              <p className="workshop-date">{conference.date}</p>
+              <p>
+                My Science Journey (MSJ) facilitated an interactive Science Communication
+                Workshop at the Cancer Innovation &amp; Future Leaders Conference 2026 in
+                Colchester, United Kingdom. The workshop explored how researchers can communicate
+                complex scientific findings effectively and bridge the gap between clinical
+                breakthroughs and meaningful community impact.
+              </p>
+              <button className="workshop-btn" onClick={() => setShow(5)}>
+                Read More
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -78,6 +80,43 @@ export default function WorkshopsContent() {
         <div className="section-divider"></div>
 
         <div className="past-workshops-grid">
+          <div className="past-workshop-card">
+            <img
+              className="workshop-flyer"
+              src="/images/workshops/ss_updated_flier.jpeg"
+              alt="Sickle Cell Disease Workshop Flyer"
+              width={1280}
+              height={904}
+            />
+            <div className="workshop-info">
+              <span className="workshop-tag" style={{ background: "#d1fae5", color: "#065f46" }}>
+                18th June 2026
+              </span>
+              <h3>
+                A Public Engagement Workshop on Sickle Cell Disease in African Communities
+              </h3>
+              <p className="workshop-date">
+                Thursday, 18th June 2026 — 8:00 AM – 11:30 AM (BST) — Online via Zoom
+              </p>
+              <p>
+                A space for meaningful dialogue between lived experience and scientific expertise
+                on Sickle Cell Disease in African communities. Speakers include Dr. Siana Nkya,
+                Dr. Mohamed Zahir and Arafa Salim.
+              </p>
+              <button className="workshop-btn" onClick={() => setShow(4)}>
+                Read More
+              </button>
+              <a
+                className="workshop-btn"
+                href="https://youtube.com/playlist?list=PLN5ZoNe-sgzk&si=4b_KcpP2oj1JMG-m"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Watch Session Videos
+              </a>
+            </div>
+          </div>
+
           {/* Workshop 1 */}
           <div className="past-workshop-card">
             <div className="workshop-images">
@@ -147,6 +186,86 @@ export default function WorkshopsContent() {
           </div>
         </div>
       </div>
+
+      <Modal
+        show={show === 5}
+        onHide={close}
+        size="lg"
+        scrollable
+        aria-labelledby="conferenceModalLabel"
+      >
+        <Modal.Header closeButton>
+          <Modal.Title as="h5" id="conferenceModalLabel">
+            {conference.title}
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <span className="modal-tag">{conference.category}</span>
+          <p className="modal-date">{conference.date}</p>
+          <div className="modal-images conference-modal-images">
+            {conferencePhotos.map(({ file, alt }) => (
+              <img key={file} src={conferenceImagePath + file} alt={alt} />
+            ))}
+          </div>
+          <p>
+            Science communication makes research meaningful to the people it is intended to
+            benefit. On 21 October 2026, <em>My Science Journey</em> (MSJ) facilitated an
+            interactive Science Communication Workshop at the Cancer Innovation &amp; Future
+            Leaders Conference 2026 in Colchester, United Kingdom.
+          </p>
+          <p>
+            The conference brought together healthcare professionals, researchers, innovators,
+            community leaders, charities and students to explore how to bridge the gap between
+            clinical breakthroughs and meaningful community impact. At MSJ, we believe that
+            scientific progress should go hand in hand with clear, accessible and inclusive
+            communication.
+          </p>
+          <p>
+            During the workshop, participants worked in groups to explore different cancer
+            research case studies. They discussed how scientists and researchers can communicate
+            complex findings more effectively to non-scientific audiences. Good science
+            communication explains what researchers have discovered and helps people understand
+            why those discoveries matter to their lives.
+          </p>
+          <p>Our discussions highlighted four priorities.</p>
+          <ul>
+            <li>Use simple, everyday language and avoid unnecessary scientific jargon.</li>
+            <li>Explain research findings in ways that are relatable and relevant to communities.</li>
+            <li>
+              Communicate the human impact of research, including who is affected, who could
+              benefit and what the findings mean for the future.
+            </li>
+            <li>
+              Place empathy at the centre of conversations, especially when discussing sensitive
+              health topics such as cancer.
+            </li>
+          </ul>
+          <p>
+            We identified five essential questions that every research communication should aim
+            to answer.
+          </p>
+          <ol>
+            <li>What is the problem?</li>
+            <li>Why does this problem matter?</li>
+            <li>What is being done to address it?</li>
+            <li>What has been achieved so far?</li>
+            <li>What happens next, and why does it matter?</li>
+          </ol>
+          <p>
+            Answering these questions clearly helps communities understand, engage with and
+            benefit from scientific research. It equips people to make informed health decisions,
+            participate in conversations about research and engage with developments that affect
+            their lives. It also helps policymakers recognise the value of research and the
+            importance of investing in scientific solutions that respond to community needs.
+          </p>
+          <p>
+            Conducting research advances knowledge. Communicating it meaningfully helps turn
+            that knowledge into real-world impact. At My Science Journey, we remain committed to
+            bridging the gap between science and society by making scientific knowledge
+            understandable, accessible and impactful.
+          </p>
+        </Modal.Body>
+      </Modal>
 
       {/* Modal 1 */}
       <Modal show={show === 1} onHide={close} size="lg" scrollable aria-labelledby="modal1Label">
@@ -304,7 +423,14 @@ export default function WorkshopsContent() {
       </Modal>
 
       {/* Modal 4 */}
-      <Modal show={show === 4} onHide={close} size="lg" scrollable aria-labelledby="modal4Label">
+      <Modal
+        className="sickle-cell-workshop-modal"
+        show={show === 4}
+        onHide={close}
+        size="lg"
+        scrollable
+        aria-labelledby="modal4Label"
+      >
         <Modal.Header closeButton>
           <Modal.Title as="h5" id="modal4Label">
             A Public Engagement Workshop on Sickle Cell Disease in African Communities
@@ -415,7 +541,7 @@ export default function WorkshopsContent() {
           <h6 style={{ color: "#005BB5", fontWeight: 700, marginBottom: "16px" }}>
             Speakers, Moderator &amp; Organizers
           </h6>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+          <div className="sickle-cell-workshop-speakers">
             {[
               {
                 img: "/images/speakers-images/34-Mohammed zahir.png",
