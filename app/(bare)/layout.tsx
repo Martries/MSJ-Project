@@ -8,5 +8,5 @@ export default function BareLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <><main id="content">{children}</main></>;
+  return <>{children}</>;
 }

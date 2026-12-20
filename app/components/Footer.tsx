@@ -11,19 +11,21 @@ export default function Footer() {
     <div className="bg-light container">
       <footer className="row row-cols-1 row-cols-sm-2 row-cols-md-5 py-3 my-3 mx-0 border-top">
         <div className="col mb-3">
-          <Link
+          <a
             href="/"
             className="d-flex align-items-center mb-3 link-body-emphasis text-decoration-none"
           >
-            <strong>My Science Journey</strong>
-          </Link>
+            <svg className="bi me-2" width="40" height="32">
+              <use xlinkHref="#bootstrap"></use>
+            </svg>
+          </a>
           <p className="text-body-secondary copyright">{"© 2026  My Science Journey"}</p>
         </div>
 
         <div className="col mb-3"></div>
 
         <div className="col mb-3">
-          <h2>Quick Links</h2>
+          <h5>Quick Links</h5>
           <ul className="nav flex-column">
             <li className="nav-item mb-2 footer-nav-link">
               <Link href="/" className="nav-link p-0 text-body-secondary">
@@ -54,38 +56,43 @@ export default function Footer() {
         </div>
 
         <div className="col mb-3">
-          <h2>Connect With Us</h2>
+          <h5>Connect With Us</h5>
           <ul className="nav flex-row justify-content-evenly">
             <li className="nav-item ">
               <a
                 className="link-primary pro-links"
                 href="https://www.linkedin.com/company/my-science-journey/"
-               aria-label="linkedin-in"><i className="fab fa-linkedin-in"></i>
+              >
+                <i className="fab fa-linkedin-in"></i>
               </a>
             </li>
             <li className="nav-item mb-2">
-              <a className="link-primary pro-links" href="https://x.com/Journey2Science" aria-label="x-twitter"><i className="fa-brands fa-x-twitter"></i>
+              <a className="link-primary pro-links" href="https://x.com/Journey2Science">
+                <i className="fa-brands fa-x-twitter"></i>
               </a>
             </li>
             <li className="nav-item mb-2">
               <a
                 className="link-primary pro-links"
                 href="https://www.instagram.com/msj.2023?igsh=MTdzMjEyaHUwd2d1OQ%3D%3D&utm_source=qr"
-               aria-label="instagram"><i className="fab fa-instagram"></i>
+              >
+                <i className="fab fa-instagram"></i>
               </a>
             </li>
             <li className="nav-item mb-2">
               <a
                 className="link-primary pro-links"
                 href="https://www.facebook.com/profile.php?id=61563228813760"
-               aria-label="facebook-f"><i className="fa-brands fa-facebook-f"></i>
+              >
+                <i className="fa-brands fa-facebook-f"></i>
               </a>
             </li>
             <li className="nav-item mb-2">
               <a
                 className="link-primary pro-links"
                 href="https://www.tiktok.com/@msj05794?_t=8oLIpHzeXUf&_r=1"
-               aria-label="tiktok"><i className="fa-brands fa-tiktok"></i>
+              >
+                <i className="fa-brands fa-tiktok"></i>
               </a>
             </li>
           </ul>

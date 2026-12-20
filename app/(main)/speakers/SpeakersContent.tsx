@@ -1,56 +1,73 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import groups from "@/data/groups.json";
-import type { Entry } from "@/app/speakers";
-import Photo from "@/app/components/Photo";
+import listingData from "@/data/speakers-listing.json";
 
-export default function SpeakersContent({entries}: {entries: Entry[]}) {
-  const [query,setQuery] = useState("");
-  const [active,setActive] = useState("all");
-  useEffect(()=>{
-    const restore = () => {
-      const params = new URLSearchParams(location.search);
-      setQuery(params.get("q") || "");
-      setActive(groups.find(g=>g.key===params.get("group"))?.key || "all");
-    };
-    restore();
-    window.addEventListener("popstate",restore);
-    return ()=>window.removeEventListener("popstate",restore);
-  },[]);
-  function update(q:string,group:string) {
-    setActive(group);
-    setQuery(q);
-    const url = new URL(location.href);
-    if(q) url.searchParams.set("q",q); else url.searchParams.delete("q");
-    if(group==="all") url.searchParams.delete("group"); else url.searchParams.set("group",group);
-    window.history.replaceState(null,"",url);
-  }
-  const results = entries.filter(s => (active==="all" || s.category===active) &&
-    (s.name+" "+s.designation).toLowerCase().includes(query.trim().toLowerCase()));
-  return <div className="directory wrap">
-    <div className="tools">
-      <input type="search" aria-label="Search speakers" placeholder="Name, role or institution"
-        value={query} onChange={e=>update(e.target.value,active)}/>
-      {[{key:"all",pageTitle:"All",toggleHeading:null},...groups].map(g=>
-        <button key={g.key} aria-pressed={active===g.key} onClick={()=>update(query,g.key)}>
-          {g.toggleHeading ?? g.pageTitle}
-        </button>)}
-    </div>
-    <p role="status">{results.length} of {entries.length} speakers</p>
-    {!results.length && <button onClick={()=>update("","all")}>Clear search and filters</button>}
-    {groups.map(g=>{
-      const people = results.filter(s=>s.category===g.key);
-      return people.length ? <section key={g.key}>
-        <h2>{g.pageTitle}</h2>
-        <div className="portraits">{people.map(s=>
-          <article key={s.href}>
-            <Photo src={s.photo} alt="" sizes="(max-width: 599px) 92vw, (max-width: 960px) 42vw, 290px"/>
-            <h3><Link prefetch={false} href={s.href}>{s.name} ↗</Link></h3>
-            <p>{s.designation}</p>
-          </article>)}</div>
-      </section> : null;
-    })}
-  </div>;
+/* eslint-disable @next/next/no-img-element */
+
+type Card = { photo: string; alt: string; name: string; designation: string; href: string };
+type Group = { key: string; toggleHeading: string | null; pageTitle: string; cards: Card[] };
+
+const listing = listingData as Group[];
+
+const FILTERS = [
+  { key: "all", label: "All" },
+  ...listing.map((g) => ({ key: g.key, label: g.toggleHeading ?? g.pageTitle })),
+];
+
+function SpeakerGrid({ group }: { group: Group }) {
+  return (
+    <section className="bg-light py-5 speakers-section">
+      <div className="container text-center">
+        <div className="speaker-background" id="speakers-portfolio">
+          <div className="speaker-overlay">
+            <h2 className="page-title">{group.pageTitle}</h2>
+            <div className="speakers-container">
+              {group.cards.map((c) => (
+                <div className="speaker" key={c.href}>
+                  <img src={c.photo} alt={c.alt} />
+                  <h2 className="speaker-name">{c.name}</h2>
+                  <p className="speaker-designation">{c.designation}</p>
+                  <Link href={c.href} className="view-more page-loader">
+                    View More
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function SpeakersContent() {
+  const [active, setActive] = useState("all");
+
+  return (
+    <>
+      <div className="filter-bar">
+        {FILTERS.map((f) => (
+          <button
+            key={f.key}
+            className={`filter-btn${active === f.key ? " active" : ""}`}
+            onClick={() => setActive(f.key)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      {listing.map((group) => (
+        <div
+          key={group.key}
+          data-category={group.key}
+          style={{ display: active === "all" || active === group.key ? undefined : "none" }}
+        >
+          <SpeakerGrid group={group} />
+        </div>
+      ))}
+    </>
+  );
 }

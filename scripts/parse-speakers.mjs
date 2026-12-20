@@ -115,8 +115,8 @@ const listing = [
 
 // --- Write --------------------------------------------------------------
 mkdirSync(join(PROJECT, "data"), { recursive: true });
-writeFileSync(join(PROJECT, "data", "legacy-speakers.json"), JSON.stringify(speakers, null, 2));
-writeFileSync(join(PROJECT, "data", "legacy-speakers-listing.json"), JSON.stringify(listing, null, 2));
+writeFileSync(join(PROJECT, "data", "speakers.json"), JSON.stringify(speakers, null, 2));
+writeFileSync(join(PROJECT, "data", "speakers-listing.json"), JSON.stringify(listing, null, 2));
 
 console.log("Bios parsed:", Object.keys(speakers).length);
 console.log("Listing counts:", listing.map((g) => `${g.key}:${g.cards.length}`).join(" "));

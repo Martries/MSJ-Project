@@ -1,5 +1,3 @@
-import Photo from "@/app/components/Photo";
-import Video from "@/app/components/Video";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../../components/Footer";
@@ -15,12 +13,21 @@ export default function AboutPage() {
       {/* The Vision */}
       <section className="vision-video" id="vision-video">
         <div className="highlight recent-webinars">
-          <h1>
+          <h3>
             The Vision Behind <em>My Science Journey</em>
-          </h1>
+          </h3>
           <div className="webinars-container">
             <div className="webinar-item">
-              <Video src="https://www.youtube.com/embed/tvlZUNsOj2g?si=WaNx_5s7eOKEnkwO" title="The vision behind My Science Journey" />
+              <iframe
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/tvlZUNsOj2g?si=WaNx_5s7eOKEnkwO"
+                title="YouTube video player"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              ></iframe>
             </div>
           </div>
         </div>
@@ -50,7 +57,8 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="story-vision-image">
-              <Photo
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src="/images/MSJ-Science-Communication-workshop-in-Kenya.jpeg"
                 alt="MSJ in action"
               />
@@ -65,20 +73,25 @@ export default function AboutPage() {
         <div className="expert-box">
           {/* Ruth */}
           <div className="profile Ruthnanje">
-            <Photo src="/images/team/Ruth.jpg" alt="" />
-            <h3>Ruth Nanjala</h3>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/team/Ruth.jpg" alt="" />
+            <h4>Ruth Nanjala</h4>
             <p>Founder &amp; Director</p>
             <div className="pro-links">
-              <a href="https://www.facebook.com/share/zNZGztmDZkHzdEEo/?mibextid=LQQJ4d" aria-label="facebook-f"><i className="fab fa-facebook-f"></i>
+              <a href="https://www.facebook.com/share/zNZGztmDZkHzdEEo/?mibextid=LQQJ4d">
+                <i className="fab fa-facebook-f"></i>
               </a>
               <a
                 href="https://www.instagram.com/ruth_nanje?igsh=aHFhaGQwMG9zOXpk&utm_source=qr"
                 target="_blank"
-               aria-label="instagram"><i className="fab fa-instagram"></i>
+              >
+                <i className="fab fa-instagram"></i>
               </a>
-              <a href="https://www.linkedin.com/in/ruth-nanjala-17991117a/" target="_blank" aria-label="linkedin-in"><i className="fab fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/in/ruth-nanjala-17991117a/" target="_blank">
+                <i className="fab fa-linkedin-in"></i>
               </a>
-              <a href="https://x.com/Ruthnanje" aria-label="x-twitter"><i className="fa-brands fa-x-twitter"></i>
+              <a href="https://x.com/Ruthnanje">
+                <i className="fa-brands fa-x-twitter"></i>
               </a>
             </div>
             <div className="probutton-container">
@@ -90,23 +103,28 @@ export default function AboutPage() {
 
           {/* Cynthia */}
           <div className="profile">
-            <Photo src="/images/team/Cynthia.JPG" alt="" />
-            <h3>Cynthia Wanyeki</h3>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/team/Cynthia.JPG" alt="" />
+            <h4>Cynthia Wanyeki</h4>
             <p>Graphic Designer</p>
             <div className="pro-links">
-              <a href="https://www.facebook.com/cycy.nic" aria-label="facebook-f"><i className="fab fa-facebook-f"></i>
+              <a href="https://www.facebook.com/cycy.nic">
+                <i className="fab fa-facebook-f"></i>
               </a>
               <a
                 href="https://www.instagram.com/cycy_wanyeki?igsh=MTBxZGcwNjdxaGY1bw=="
                 target="_blank"
-               aria-label="instagram"><i className="fab fa-instagram"></i>
+              >
+                <i className="fab fa-instagram"></i>
               </a>
               <a
                 href="https://www.linkedin.com/in/cynthia-wanyeki-524a4215a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
                 target="_blank"
-               aria-label="linkedin-in"><i className="fab fa-linkedin-in"></i>
+              >
+                <i className="fab fa-linkedin-in"></i>
               </a>
-              <a href="https://x.com/CycyWanyeki?t=Vvh7kszhHck76jT1RpV3MA&s=09" aria-label="x-twitter"><i className="fa-brands fa-x-twitter"></i>
+              <a href="https://x.com/CycyWanyeki?t=Vvh7kszhHck76jT1RpV3MA&s=09">
+                <i className="fa-brands fa-x-twitter"></i>
               </a>
             </div>
             <div className="probutton-container">
@@ -118,13 +136,16 @@ export default function AboutPage() {
 
           {/* Nehemiah */}
           <div className="profile">
-            <Photo src="/images/team/Nehemiah.JPG" alt="" />
-            <h3>Nehemiah Ongeso</h3>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/team/Nehemiah.JPG" alt="" />
+            <h4>Nehemiah Ongeso</h4>
             <p>Brand Manager</p>
             <div className="pro-links">
-              <a href="https://www.linkedin.com/in/nehemiah-ongeso/" target="_blank" aria-label="linkedin-in"><i className="fab fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/in/nehemiah-ongeso/" target="_blank">
+                <i className="fab fa-linkedin-in"></i>
               </a>
-              <a href="https://x.com/NOngeso" aria-label="x-twitter"><i className="fa-brands fa-x-twitter"></i>
+              <a href="https://x.com/NOngeso">
+                <i className="fa-brands fa-x-twitter"></i>
               </a>
             </div>
             <div className="probutton-container">
@@ -136,18 +157,22 @@ export default function AboutPage() {
 
           {/* David */}
           <div className="profile">
-            <Photo src="/images/team/David.png" alt="" />
-            <h3>David Githaiga</h3>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/team/David.png" alt="" />
+            <h4>David Githaiga</h4>
             <p>Video Editor</p>
             <div className="pro-links">
               <a
                 href="https://www.instagram.com/dave_mainag?igsh=cDVsNGNqaDhqeXp1&utm_source=qr"
                 target="_blank"
-               aria-label="instagram"><i className="fab fa-instagram"></i>
+              >
+                <i className="fab fa-instagram"></i>
               </a>
-              <a href="https://www.linkedin.com/in/david-githaiga-14272490/" target="_blank" aria-label="linkedin-in"><i className="fab fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/in/david-githaiga-14272490/" target="_blank">
+                <i className="fab fa-linkedin-in"></i>
               </a>
-              <a href="https://x.com/tweedzvidz?s=21&t=IvfemMxPA1OupzcTANGeMA" aria-label="x-twitter"><i className="fa-brands fa-x-twitter"></i>
+              <a href="https://x.com/tweedzvidz?s=21&t=IvfemMxPA1OupzcTANGeMA">
+                <i className="fa-brands fa-x-twitter"></i>
               </a>
             </div>
             <div className="probutton-container">
@@ -159,18 +184,22 @@ export default function AboutPage() {
 
           {/* Lilian */}
           <div className="profile">
-            <Photo src="/images/team/Lilian.jpeg" alt="" />
-            <h3>Lilian Ngina</h3>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/team/Lilian.jpeg" alt="" />
+            <h4>Lilian Ngina</h4>
             <p>Social Media Manager</p>
             <div className="pro-links">
               <a
                 href="https://www.instagram.com/prof_ngina?igsh=MWVlZXZ3dTloeTljag=="
                 target="_blank"
-               aria-label="instagram"><i className="fab fa-instagram"></i>
+              >
+                <i className="fab fa-instagram"></i>
               </a>
-              <a href="https://www.linkedin.com/in/lilianngina" target="_blank" aria-label="linkedin-in"><i className="fab fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/in/lilianngina" target="_blank">
+                <i className="fab fa-linkedin-in"></i>
               </a>
-              <a href="https://x.com/ProfNgina?t=AYv8NlO3vwND4xsDimoGjw&s=08" aria-label="x-twitter"><i className="fa-brands fa-x-twitter"></i>
+              <a href="https://x.com/ProfNgina?t=AYv8NlO3vwND4xsDimoGjw&s=08">
+                <i className="fa-brands fa-x-twitter"></i>
               </a>
             </div>
             <div className="probutton-container">

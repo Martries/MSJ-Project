@@ -1,11 +1,11 @@
 "use client";
 
-/* eslint-disable react/no-unescaped-entities */
+/* eslint-disable @next/next/no-img-element, react/no-unescaped-entities */
 
-import Photo from "@/app/components/Photo";
-import Video from "@/app/components/Video";
+import { useEffect, useRef } from "react";
+import Carousel from "react-bootstrap/Carousel";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, A11y } from "swiper/modules";
+import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -241,22 +241,95 @@ const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-export default function HomeContent({children}: {children: React.ReactNode}) {
+function SlideButtons() {
+  return (
+    <div className="d-grid gap-2 d-sm-flex justify-content-sm-center">
+      <a href={JOIN_FORM} target="_blank" rel="noopener noreferrer">
+        <button type="button" className="t-btn1 btn btn-primary btn-lg btn-light px-4 me-md-2">
+          Join Us
+        </button>
+      </a>
+      <a href="/contact">
+        <button type="button" className="t-btn2 btn btn-outline-secondary btn-lg btn-outline-light px-4">
+          Contact Us
+        </button>
+      </a>
+    </div>
+  );
+}
+
+export default function HomeContent() {
+  const eventsRef = useRef<HTMLDivElement>(null);
+
+  // Auto-scroll the Upcoming Events list (reproduces js/script.js behavior).
+  useEffect(() => {
+    const container = eventsRef.current;
+    if (!container) return;
+    let amount = 0;
+    const speed = 0.2;
+    const id = setInterval(() => {
+      if (amount >= container.scrollHeight - container.clientHeight) amount = 0;
+      else amount += speed;
+      container.scrollTo(0, amount);
+    }, 50);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <>
-      <section className="welcome wrap">
-        <div>
-          <small>Welcome to My Science Journey (MSJ)</small>
-          <h1>African scientists.<br/><em>In their own words.</em></h1>
-          <p>Your one-stop platform for inspiring stories, mentorship, and real-world scientific exploration.</p>
-          <a className="action" href="/speakers">Explore our speakers →</a>
-          <a className="join" href={JOIN_FORM}>Join Us</a>
-        </div>
-        <figure>
-          <Photo loading="eager" fetchPriority="high" src="/images/Yemaachi-Biotech.jpeg" alt="MSJ visitors at Yemaachi Biotech" />
-          <figcaption>MSJ site visit to Yemaachi Biotech, Accra, Ghana.</figcaption>
-        </figure>
+      {/* Title Section - Carousel */}
+      <section id="title" className="gradient-background title-section">
+        <Carousel id="titleCarousel" interval={4000} className="slide">
+          <Carousel.Item>
+            <div className="container px-4 py-5 my-5 text-center">
+              <h1 className="display-5 fw-bold text-body-emphasis">
+                Welcome to <em>My Science Journey</em> (MSJ)
+              </h1>
+              <div className="col-lg-8 mx-auto">
+                <p className="lead mb-4">
+                  Your one-stop platform for inspiring stories, mentorship, and real-world
+                  scientific exploration.
+                </p>
+                <SlideButtons />
+              </div>
+            </div>
+          </Carousel.Item>
+
+          <Carousel.Item className="title-section-1">
+            <div className="container px-4 py-5 my-5 text-center">
+              <div className="col-lg-8 mx-auto">
+                <p className="lead fw-bold text-body-emphasis">
+                  MSJ site visit to Yemaachi Biotech, Accra, Ghana.
+                </p>
+                <SlideButtons />
+              </div>
+            </div>
+          </Carousel.Item>
+
+          <Carousel.Item className="title-section-2">
+            <div className="container px-4 py-5 my-5 text-center">
+              <div className="col-lg-8 mx-auto">
+                <p className="lead mb-4 fw-bold text-body-emphasis">
+                  MSJ Site Visit to KEMRI Wellcome Trust, Kilifi, Kenya.
+                </p>
+                <SlideButtons />
+              </div>
+            </div>
+          </Carousel.Item>
+
+          <Carousel.Item className="title-section-3">
+            <div className="container px-4 py-5 my-5 text-center">
+              <div className="col-lg-8 mx-auto d-flex flex-column">
+                <p className="lead fw-bold text-body-emphasis pt-5">
+                  MSJ site visit to Novo Nordisk, Oxford, United Kingdom.
+                </p>
+                <SlideButtons />
+              </div>
+            </div>
+          </Carousel.Item>
+        </Carousel>
       </section>
+
       {/* Introduction Section */}
       <section className="py-5 pb-0 intro-section">
         <div className="container text-center">
@@ -276,68 +349,61 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
       </section>
 
       {/* Feature Cards */}
-      <div className="offers wrap">
-        <div className="offer">
-          <h2 className="offer-title s-narrative">Lived Experiences</h2>
-          <div className="offer-circle">
+      <div className="card-container">
+        <div className="feature-card">
+          <h2 className="feature-heading s-narrative">Lived Experiences</h2>
+          <div className="feature-card-circle">
             <h2>Innovative Perspectives</h2>
           </div>
-          <div className="offer-content">
+          <div className="feature-card-content">
             <p>
               The bi-weekly webinar series serves as a platform for seasoned African scientists to
               share their journey.
             </p>
-            <a href="/speakers">Explore speakers →</a>
+            <button></button>
           </div>
         </div>
 
-        <div className="offer">
-          <h2 className="offer-title mentorship">Workshops &amp; Industry Visits</h2>
-          <div className="offer-circle"></div>
-          <div className="offer-content">
+        <div className="feature-card">
+          <h2 className="feature-heading mentorship">Workshops &amp; Industry Visits</h2>
+          <div className="feature-card-circle"></div>
+          <div className="feature-card-content">
             <p>
               We recognise that exposure can greatly accelerate a scientific career. Through
               workshops and industry visits, MSJ connects African scientists with real-world
               experiences, broadening their perspectives and opening opportunities beyond academic
               training.
             </p>
-            <a href="/workshops">See workshops →</a>
+            <button></button>
           </div>
         </div>
 
-        <div className="offer">
-          <h2 className="offer-title networking">Networking & Mentorship</h2>
-          <div className="offer-circle">
+        <div className="feature-card">
+          <h2 className="feature-heading networking">Networking & Mentorship</h2>
+          <div className="feature-card-circle">
             <h2>Grow Together</h2>
           </div>
-          <div className="offer-content">
+          <div className="feature-card-content">
             <p>
               We connect scientists and cultivate meaningful mentorship and professional networks
               that support career growth, open opportunities, and foster long-term success.
             </p>
-            <a href="/contact">Contact Us →</a>
+            <button></button>
           </div>
         </div>
 
-        <div className="offer">
-          <h2 className="offer-title s-oppurtunities">Science Opportunities</h2>
-          <div className="offer-circle">
+        <div className="feature-card">
+          <h2 className="feature-heading s-oppurtunities">Science Opportunities</h2>
+          <div className="feature-card-circle">
             <h2>Endless Possibilities</h2>
           </div>
-          <div className="offer-content">
+          <div className="feature-card-content">
             <p>We also share a plethora of  science opportunities with our audience.</p>
-            <a href="/opportunities">Browse opportunities →</a>
+            <button></button>
           </div>
         </div>
       </div>
 
-      <section className="visits wrap">
-        <figure><Photo src="/images/KEMRI-Kilifi-MSJ.jpeg" alt="MSJ group at KEMRI"/>
-        <figcaption>MSJ Site Visit to KEMRI Wellcome Trust, Kilifi, Kenya.</figcaption></figure>
-        <figure><Photo src="/images/Novo-Nordisk.jpeg" alt="MSJ group at Novo Nordisk"/>
-        <figcaption>MSJ site visit to Novo Nordisk, Oxford, United Kingdom.</figcaption></figure>
-      </section>
-      {children}
       {/* Testimonials */}
       <section
         id="testimonials"
@@ -347,7 +413,7 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
         <Swiper
           className="testimonial mySwiper"
           wrapperClass="testi-content"
-          modules={[Navigation, Pagination, A11y]}
+          modules={[Navigation, Pagination]}
           slidesPerView={1}
           grabCursor
           loop
@@ -360,7 +426,7 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
 
           {TESTIMONIALS.map((t, i) => (
             <SwiperSlide className="slide" key={i}>
-              <Photo sizes="130px" src={t.img} alt={t.alt} className="image" />
+              <img src={t.img} alt={t.alt} className="image" />
               <p>{t.quote}</p>
               <i className="bx bxs-quote-alt-left quote-icon"></i>
               <div className="testimonial-details">{t.details}</div>
@@ -379,8 +445,8 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
         <h2>Highlights</h2>
         <div className="highlights-section">
           <div className="highlight upcoming-events">
-            <h3>Events</h3>
-            <div className="events-container">
+            <h3>Upcoming Events</h3>
+            <div className="events-container" ref={eventsRef}>
               <div className="event-item">
                 <p>Sickle Cell Awareness Workshop — 18th June 2026 ✓ Completed</p>
               </div>
@@ -390,14 +456,32 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
             <h3>Recent Webinars</h3>
             <div className="webinars-container">
               <div className="webinar-item">
-                <Video src="https://www.youtube.com/embed/VX_1gNv5qKE?si=vLv8OP08lgR776r0" title="MSJ Webinar ft Professor Christian Happi (Nigeria)" />
+                <iframe
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/VX_1gNv5qKE?si=vLv8OP08lgR776r0"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                ></iframe>
                 <p className="video-description">
                   MSJ Webinar ft Professor Christian Happi (Nigeria)
                 </p>
               </div>
 
               <div className="webinar-item">
-                <Video src="https://www.youtube.com/embed/v-QznDHb9IA?si=g_4DwcrWPkf00iCp" title="Dr. Yaw Bediako: Revolutionizing Precision Oncology with Yemaachi Biotech | CEO Insights (Part 1)" />
+                <iframe
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/v-QznDHb9IA?si=g_4DwcrWPkf00iCp"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                ></iframe>
                 <p className="video-description">
                   Dr. Yaw Bediako: Revolutionizing Precision Oncology with Yemaachi Biotech | CEO
                   Insights (Part 1)
@@ -405,21 +489,57 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
               </div>
 
               <div className="webinar-item">
-                <Video src="https://www.youtube.com/embed/4Zui4gOf2PQ?si=tnxHU4HGHvFKl5-L" title="A science life of mentorship, consistency and..." />
+                <iframe
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/4Zui4gOf2PQ?si=tnxHU4HGHvFKl5-L"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                ></iframe>
                 <p className="video-description">A science life of mentorship, consistency and...</p>
               </div>
               <div className="webinar-item">
-                <Video src="https://www.youtube.com/embed/MNyEvegq4eQ?si=wM2xOr2FLrRMuWZQ" title="How to start your science career journey by Dr Shadrak Matuko" />
+                <iframe
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/MNyEvegq4eQ?si=wM2xOr2FLrRMuWZQ"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                ></iframe>
                 <p className="video-description">
                   How to start your science career journey by Dr Shadrak Matuko
                 </p>
               </div>
               <div className="webinar-item">
-                <Video src="https://www.youtube.com/embed/7-Cq6e3WdOg?si=hMWucdmLIQJAdJBP" title="Navigating Changing Career Paths" />
+                <iframe
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/7-Cq6e3WdOg?si=hMWucdmLIQJAdJBP"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                ></iframe>
                 <p className="video-description">Navigating Changing Career Paths</p>
               </div>
               <div className="webinar-item">
-                <Video src="https://www.youtube.com/embed/lUumnB5JS60?si=s-SX-M1Zrgu41Y4P" title="Dr Gerald Mobowa's Science Journey" />
+                <iframe
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/lUumnB5JS60?si=s-SX-M1Zrgu41Y4P"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                ></iframe>
                 <p className="video-description">Dr Gerald Mobowa's Science Journey</p>
               </div>
             </div>

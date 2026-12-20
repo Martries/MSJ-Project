@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -137,9 +136,9 @@ export default function TermsPage() {
       <footer>
         <p>
           &copy; 2024{" "}
-          <Link href="/">
+          <a href="/">
             <em>My Science Journey</em>
-          </Link>
+          </a>
           . All rights reserved.
         </p>
       </footer>

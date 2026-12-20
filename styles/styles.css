@@ -13,7 +13,32 @@ p{
     font-size: 1rem !important;
 }
 
+/* Loader */
 
+.loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 1);
+    z-index: 1000;
+    transition: opacity 0.5s ease;
+}
+
+
+
+.brand-logo {
+    max-width: 200px;
+}
+
+
+
+
+/* Loader End */
 
 @keyframes gradient-animation {
     0% {
@@ -59,7 +84,7 @@ h2, h3{
     height: 100%;
     padding-top: 5px;
     padding-bottom: 5px;
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/media/960/mountainlg.jpg.webp');
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/images/mountainlg.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -69,7 +94,7 @@ h2, h3{
     height: 100%;
     padding-top: 5px;
     padding-bottom: 5px;
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/media/960/Yemaachi-Biotech.jpeg.webp');
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/images/Yemaachi-Biotech.jpeg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -79,7 +104,7 @@ h2, h3{
     height: 100%;
     padding-top: 5px;
     padding-bottom: 5px;
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/media/960/KEMRI-Kilifi-MSJ.jpeg.webp');
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/images/KEMRI-Kilifi-MSJ.jpeg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -89,7 +114,7 @@ h2, h3{
     height: 100%;
     padding-top: 5px;
     padding-bottom: 5px;
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/media/960/Novo-Nordisk.jpeg.webp');
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/images/Novo-Nordisk.jpeg');
     background-repeat: no-repeat;
     background-size: contain;
     background-position: center;
@@ -147,7 +172,7 @@ h2, h3{
 
 
 /* .hero-section {
-    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/media/960/glasses-on-books.jpg.webp');
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/images/glasses-on-books.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -375,7 +400,7 @@ margin-left: 20px;
     border: 2px solid #005BB5;
 }
 .feature-card:nth-child(1) {
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(64,112,244,0.5)), url('/media/960/science-stories-bg.jpeg.webp');
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(64,112,244,0.5)), url('/images/science-stories-bg.jpeg');
     background-size: cover;
     background-position: center;
 }
@@ -387,7 +412,7 @@ margin-left: 20px;
     border: 2px solid #FFA500;
 }
 .feature-card:nth-child(2) {
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(243,169,83,0.5)), url('/media/960/mentorship-bg.jpeg.webp');
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(243,169,83,0.5)), url('/images/mentorship-bg.jpeg');
     background-size: cover;
     background-position: center;
 }
@@ -399,7 +424,7 @@ margin-left: 20px;
     border: 2px solid #005BB5;
 }
 .feature-card:nth-child(3) {
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(64,112,244,0.5)), url('/media/960/workshops-bg.jpeg.webp');
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(64,112,244,0.5)), url('/images/workshops-bg.jpeg');
     background-size: cover;
     background-position: center;
 }
@@ -411,7 +436,7 @@ margin-left: 20px;
     border: 2px solid #FFA500;
 }
 .feature-card:nth-child(4) {
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(243,169,83,0.5)), url('/media/960/s-oppurtunities-bg.jpeg.webp');
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(243,169,83,0.5)), url('/images/s-oppurtunities-bg.jpeg');
     background-size: cover;
     background-position: center;
 }
@@ -602,7 +627,7 @@ margin-left: 20px;
 
 /* Current Opportunities Section */
 #current-opportunities {
-    /* background-image: url(/media/960/onwbg.jpg.webp);
+    /* background-image: url(/images/onwbg.jpg);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat; */
@@ -936,7 +961,7 @@ margin-left: 20px;
 } */
 
 /* .about-top-side-right{
-    background-image: url(/media/960/road.jpg.webp);
+    background-image: url(/images/road.jpg);
     background-position: center;
     background-size: cover;
 } */
@@ -1073,11 +1098,97 @@ color: #fff;
 
 /* Speakers page */
 
+.speaker-background {
+    background: url('/images/Speakers1_photo.jpeg') repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
 
+.speaker-overlay {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    height: 100%;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    color: #005BB5;
+}
+
+.speakers-container {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+}
+
+.speaker {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px;
+}
+
+.speaker img {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    /* max-height: 300px; */
+    object-fit: cover;
+    border-bottom: 1px solid #ddd;
+}
+
+.speaker-name {
+    font-size: 1.2em;
+    margin: 16px 0 8px;
+}
+
+.speaker-designation {
+    font-size: 1em;
+    margin-bottom: 16px;
+}
+
+.view-more {
+    margin-top: auto;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.view-more:hover {
+    background-color: #FFA500 ;
+}
+
+@media (min-width: 600px) {
+    .speakers-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
+@media (min-width: 1000px) {
+    .speakers-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Speakers Section End */
 
 /* Contact Us Page */
 /* .contact-section{
-    background-image: url(/media/960/onwbg.png.webp);
+    background-image: url(/images/onwbg.png);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -1150,7 +1261,7 @@ footer i{
 
 .title-section{
     height: 100%;
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/media/960/mountain.jpg.webp');
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/images/mountain.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -1172,7 +1283,7 @@ div.t-heading{
 /* Styling for Current Oppurtunity on mobile devices */
 
 /* .internship .content{
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/media/960/internship2.jpg.webp');
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(149, 196, 227, 0.5)), url('/images/internship2.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -1280,7 +1391,7 @@ div.t-heading{
 
         /* ===== Hero ===== */
         .workshops-hero {
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,91,181,0.5)), url('/media/960/workshops-bg.jpeg.webp');
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,91,181,0.5)), url('/images/workshops-bg.jpeg');
             background-size: cover;
             background-position: center;
             min-height: 420px;
@@ -1663,7 +1774,7 @@ div.t-heading{
 
         /* ===== Hero ===== */
         .opps-hero {
-            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,91,181,0.55)), url('/media/960/mountainlg.jpg.webp');
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,91,181,0.55)), url('/images/mountainlg.jpg');
             background-size: cover;
             background-position: center;
             min-height: 380px;

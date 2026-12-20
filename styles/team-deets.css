@@ -1,11 +1,50 @@
-body.msj {margin:0;background:#102a43}
-.msj .slider {min-height:100vh;margin:auto}
-.msj .slider .slide {background:#102a43;color:white;height:auto;min-height:100vh;padding:5% 7% 72px}
-.msj .slider .content h1 {font-size:clamp(1.65rem,3vw,2.7rem)}
-.msj .slider .content {padding:12px}
-.msj .slider .content a {background:white;color:#00488d}
-.msj .slider .swiper-pagination-bullet {background:white;opacity:.6}
-.msj .slider .swiper-pagination-bullet-active {background:#ffa500;opacity:1}
+body {
+    font-family: "Roboto", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(300deg, #9e9e9f, #402E7a, #e8e7e9);
+
+}
+
+.gradient-background {
+    background: linear-gradient(300deg, #00bfff, #254336, #402E7A);
+    background-size: 180% 180%;
+    animation: gradient-animation 18s ease infinite;
+}
+
+.gradient-background2 {
+    background: linear-gradient(300deg, #00bfff, #4070f4, #402E7A);
+    background-size: 180% 180%;
+    animation: gradient-animation 18s ease infinite;
+}
+
+ .gradient-background3 {
+    background: linear-gradient(300deg, #A0937D, #ECB176, #FED8B1);
+    background-size: 180% 180%;
+    animation: gradient-animation 18s ease infinite;
+} 
+
+@keyframes gradient-animation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
 
 .slider {
     width: 100%;
@@ -212,4 +251,3 @@ body.msj {margin:0;background:#102a43}
         display: none;
     }
 }
-.msj .slider :is(#slide1,#slide2,#slide3) .know-more {background:white;color:#00488d}

@@ -9,7 +9,7 @@
 
         header {
              /* Primary color (Blue) */
-            color: #102a43;
+            color: white;
             padding: 20px;
             text-align: center;
         }
@@ -24,7 +24,7 @@
         }
 
         h1, h2 {
-            color: #005099; /* Primary color (Blue) */
+            color: #007BFF; /* Primary color (Blue) */
         }
 
         p, li {
@@ -32,7 +32,7 @@
         }
 
         a {
-            color: #005099; /* Secondary color (Orange) */
+            color: #FF7F50; /* Secondary color (Orange) */
             text-decoration: none;
         }
 
@@ -44,8 +44,7 @@
             text-align: center;
             padding: 10px;
              /* Tertiary color (Grey) */
-            color: #102a43;
+            color: white;
             margin-top: 20px;
         }
-
-.msj main,.msj main :is(h1,h2) {font-family:Arial,sans-serif}
+    
