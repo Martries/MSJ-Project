@@ -249,7 +249,7 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
           <small>Welcome to My Science Journey (MSJ)</small>
           <h1>African scientists.<br/><em>In their own words.</em></h1>
           <p>Your one-stop platform for inspiring stories, mentorship, and real-world scientific exploration.</p>
-          <a className="action" href="/speakers">Explore our speakers →</a>
+          <a className="action" href="/speakers">Explore our speakers</a>
           <a className="join" href={JOIN_FORM}>Join Us</a>
         </div>
         <figure>
@@ -287,7 +287,7 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
               The bi-weekly webinar series serves as a platform for seasoned African scientists to
               share their journey.
             </p>
-            <a href="/speakers">Explore speakers →</a>
+            <a href="/speakers">Explore speakers</a>
           </div>
         </div>
 
@@ -301,7 +301,7 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
               experiences, broadening their perspectives and opening opportunities beyond academic
               training.
             </p>
-            <a href="/workshops">See workshops →</a>
+            <a href="/workshops">See workshops</a>
           </div>
         </div>
 
@@ -315,7 +315,7 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
               We connect scientists and cultivate meaningful mentorship and professional networks
               that support career growth, open opportunities, and foster long-term success.
             </p>
-            <a href="/contact">Contact Us →</a>
+            <a href="/contact">Contact Us</a>
           </div>
         </div>
 
@@ -326,7 +326,7 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
           </div>
           <div className="offer-content">
             <p>We also share a plethora of  science opportunities with our audience.</p>
-            <a href="/opportunities">Browse opportunities →</a>
+            <a href="/opportunities">Browse opportunities</a>
           </div>
         </div>
       </div>
@@ -449,7 +449,7 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
                 On World Sickle Cell Day, MSJ hosted a public engagement workshop on Sickle Cell
                 Disease for African communities. Thank you to all who participated!
               </p>
-              <a href="/opportunities#current-opportunities">Read More →</a>
+              <a href="/opportunities#current-opportunities">Read More</a>
             </article>
 
             <article className="news-card">
@@ -464,7 +464,7 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Watch now →
+                Watch now
               </a>
             </article>
 
@@ -475,7 +475,7 @@ export default function HomeContent({children}: {children: React.ReactNode}) {
                 Members of the MSJ community visited KEMRI Wellcome Trust in Kilifi, Kenya for an
                 inspiring industry experience.
               </p>
-              <a href="#">Read more →</a>
+              <a href="#">Read more</a>
             </article>
           </div>
         </div>

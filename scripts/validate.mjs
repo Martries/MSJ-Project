@@ -21,6 +21,15 @@ assert.equal(new Set(routes).size,routes.length);
 const sitemap = fs.readFileSync("out/sitemap.xml","utf8");
 for(const route of routes) {
   const html = fs.readFileSync("out/"+route+".html","utf8");
+  for (const [,link] of html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi))
+    assert(!/[←-⇿➜➝➞➟➠➡]|&(?:rarr|nearr);|(?:fa|bx)-arrow/.test(link), route+" decorative arrow");
+  if (route === "index") {
+    const featured = html.match(/<section class="journeys"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+    assert(/href="\/speakers"[^>]*>Explore All Speakers/.test(featured));
+    const profiles = [...featured.matchAll(/href="\/(speakers-bio\/[^"]+)"/g)].map(m=>m[1]);
+    assert(profiles.length && profiles.length < Object.keys(json("speakers")).length);
+    assert(profiles.every(path=>routes.includes(path)));
+  }
   assert(sitemap.includes("https://mysciencejourney.com/"+(route==="index"?"":route)+"</loc>"),route);
   for(const [,variants] of html.matchAll(/<img[^>]*? srcSet="([^"]+)"/gi))
     for(const variant of variants.split(","))

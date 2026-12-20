@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
+
 import { useEffect, useState } from "react";
 import groups from "@/data/groups.json";
 import type { Entry } from "@/app/speakers";
-import Photo from "@/app/components/Photo";
+import SpeakerCard from "@/app/components/SpeakerCard";
 
 export default function SpeakersContent({entries}: {entries: Entry[]}) {
   const [query,setQuery] = useState("");
@@ -45,11 +45,7 @@ export default function SpeakersContent({entries}: {entries: Entry[]}) {
       return people.length ? <section key={g.key}>
         <h2>{g.pageTitle}</h2>
         <div className="portraits">{people.map(s=>
-          <article key={s.href}>
-            <Photo src={s.photo} alt="" sizes="(max-width: 599px) 92vw, (max-width: 960px) 42vw, 290px"/>
-            <h3><Link prefetch={false} href={s.href}>{s.name} ↗</Link></h3>
-            <p>{s.designation}</p>
-          </article>)}</div>
+          <SpeakerCard key={s.href} person={s} />)}</div>
       </section> : null;
     })}
   </div>;

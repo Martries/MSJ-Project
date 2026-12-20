@@ -40,7 +40,7 @@ Check attribution, consent, slide controls and the longest quotation on mobile.
 12. In data/team.json edit the person’s slides, using anita as a reference. Keep slide IDs unique. Update the card in about/page.tsx and verify /team-deets/anita including all controls.
 
 
-13. In HomeContent.tsx edit welcome copy, figures or #news. The four featured profiles come from entries.slice(0,4) in page.tsx. Check the join destination separately from speaker applications.
+13. In HomeContent.tsx edit welcome copy, figures or #news. The featured profiles come from the first ordered entry per group in page.tsx. Check the join destination separately from speaker applications.
 
 
 14. In contact/page.tsx change both mailto and visible address. Preserve the Formspree action and field names. Search the repository for the old address and confirm each intended replacement.

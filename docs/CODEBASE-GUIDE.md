@@ -25,7 +25,7 @@
 Paths below are relative to app/(main). Each folder uses page.tsx for metadata and composition. Shared layout.tsx loads Bootstrap and styles/styles.css. Navigation comes from Navbar and each page includes Footer.
 
 
-/ uses page.tsx to select four entries and pass a rendered section into HomeContent.tsx. Edit the introduction there, keep slides in TESTIMONIALS and test Swiper navigation after changing quotes.
+/ uses page.tsx to select the first entry of each category and pass a rendered section into HomeContent.tsx. Edit the introduction there, keep slides in TESTIMONIALS and test Swiper navigation after changing quotes.
 
 
 /about uses about/page.tsx for the vision video, story and manually curated team cards. Keep profile links synchronized with data/team.json. /contact uses contact/page.tsx for the Formspree POST and social links. Keep field names stable.

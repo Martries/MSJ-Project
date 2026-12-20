@@ -4,7 +4,7 @@ African scientific career stories, workshops and community resources. Static Nex
 
 ## Quick start
 
-Use Node 20 with npm on a clean demo checkout.
+Use Node 20 with npm on a clean proposed-update checkout.
 
     npm ci
     npm run dev
@@ -20,4 +20,4 @@ Open http://localhost:3000. Stop the dev server before building.
 
 [Developer handover](docs/README.md) · [Maintenance](docs/CONTENT-MAINTENANCE.md) · [Deployment](docs/DEPLOYMENT.md)
 
-Production changes require separate approval.
+Develop exclusively on proposed-update. The restored demo and production main are protected references. See docs/DEPLOYMENT.md before publishing.

@@ -186,7 +186,7 @@ export default function OpportunitiesContent() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Visit →
+                      Visit
                     </a>
                   </div>
                 ))}
@@ -311,7 +311,7 @@ export default function OpportunitiesContent() {
                       textDecoration: "none",
                     }}
                   >
-                    Learn More →
+                    Learn More
                   </a>
                 </div>
               </div>

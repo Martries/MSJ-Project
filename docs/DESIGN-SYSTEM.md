@@ -26,7 +26,11 @@ Use links for destinations, native buttons for state and aria-pressed on group s
 ## Search and sharing
 
 
-app/layout.tsx sets metadataBase to the production origin, title template, verification and Open Graph defaults. Use alternates.canonical for every page. app/sitemap.ts enumerates static pages and generates profile paths from JSON. A BRANCH value of demo requests noindex and nofollow at build time. The default Netlify command copies public/robots-noindex.txt into out/robots.txt. context.main retains production robots. crawlers may not see a meta directive when crawling is blocked. Do not rely on these controls for privacy.
+app/layout.tsx sets metadataBase to the production origin, title template, verification and Open Graph defaults. Use alternates.canonical for every page. app/sitemap.ts enumerates static pages and generates profile paths from JSON. Any defined BRANCH other than main requests noindex and nofollow at build time. The default Netlify command copies public/robots-noindex.txt into out/robots.txt. context.main retains production robots. crawlers may not see a meta directive when crawling is blocked. Do not rely on these controls for privacy.
 
 
 No new structured data is assumed. Test the resulting HTML head, including inherited social defaults, when adding a new public page.
+
+## MSJ interaction rules
+
+Preserve authentic photographs, blue and orange, image-led offering cards, soft elevation and purposeful transitions. Keep information and actions available without hovering. Give keyboard focus the same feedback as pointer hover. Disable movement for reduced motion. Use plain text for ordinary links and actions. Never append decorative arrows through text, icon classes, SVG or pseudo-elements. Keep meaningful carousel controls.

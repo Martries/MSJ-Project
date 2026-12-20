@@ -1,6 +1,6 @@
 # Maintenance 1–5 · Scientists
 
-For every procedure, work on demo or a feature branch. Follow the validation and deployment checklist in DEPLOYMENT.md. Examples with placeholders are local exercises. Replace every placeholder with approved material before committing.
+For every procedure, work on proposed-update. Follow the validation and deployment checklist in DEPLOYMENT.md. Examples with placeholders are local exercises. Replace every placeholder with approved material before committing.
 
 
 ## 1. Add a speaker

@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  robots: process.env.BRANCH === "demo" ? { index: false, follow: false } : undefined,
+  robots: process.env.BRANCH && process.env.BRANCH !== "main" ? { index: false, follow: false } : undefined,
   metadataBase: new URL("https://mysciencejourney.com"),
   title: {
     default: "My Science Journey",

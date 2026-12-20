@@ -2,11 +2,11 @@
 
 Use Git and Node with npm. Netlify pins Node 20. Check .nvmrc and installed package engines before changing versions. The following commands run from the project root unless stated otherwise.
 
-    git clone --branch demo https://github.com/Martries/MSJ-Project.git
+    git clone --branch proposed-update https://github.com/Martries/MSJ-Project.git
     cd MSJ-Project
     git status -sb
     npm ci
-    git switch -c codex/community-update
+    git switch proposed-update
     npm run dev
 
 Open http://localhost:3000. Edit a route and check the updated view. Stop the development server before a production build.
@@ -35,14 +35,12 @@ Stage only files relevant to your update, including any reports or documentation
 
 ## GitHub and Netlify
 
-    local feature → reviewed integration into demo
-    GitHub demo → msjdemo → https://msjdemo.netlify.app/
-    GitHub main → mysciencejourney-nextjs → mysciencejourney.com
+    proposed-update    isolated modernization and review
+    demo               msjdemo.netlify.app, reference only
+    main               mysciencejourney.com, production only
 
-Confirm both projects’ linked repository and production branches in Netlify before pushing. Run git fetch origin and git log --oneline origin/demo..HEAD. For a reviewed fast-forward from the local feature tip, git push origin HEAD:demo targets only demo. Stop on divergence. Inspect changes before reconciling.
+Run git fetch origin and git status -sb. Check git log origin/proposed-update..HEAD and push only with git push origin proposed-update. Confirm preview commits and the non-indexing directive before sharing. Branch creation alone does not provision a site. Never use a production deploy to create a preview.
 
+Demo commit 4192652 reverts the two modernization commits in one step. Its tree matches 16fbf45. The proposal retains 21fbe2e as an ancestor. A routine merge can omit the reverted work or conflict with it. After explicit approval, plan a separate integration that reverses the revert on an isolated branch and checks the full tree against the approved proposal. Do not merge a preview request. Production requires a separate decision.
 
-Check the Deploys view for branch, SHA, log and publish directory out. Compare the published page with localhost and check robots.txt and noindex. A ready build can still serve an old page if publishing is locked. For a bad demo release open its last good deploy and use publish if authorized, then git revert the offending commit on demo and rerun the checks. Avoid history rewrites.
-
-
-Production requires separate explicit approval. Prepare a reviewed demo-to-main comparison and rollback SHA. After approval use the repository review process, verify main context, production canonical and crawl settings. Never change production settings to fix demo.
+For a broken preview inspect Netlify build logs and branch SHA, then revert only the faulty proposal commit and repeat validation. Leave the published demo and production deploys alone.

@@ -34,3 +34,7 @@ app/components/SpeakerDetail.tsx receives html: string. <SpeakerDetail html={s.b
 
 
 app/(team)/team-deets/[slug]/TeamContent.tsx accepts slides: Slide[] with heading, bodyHtml, id, className, linkHref, linkClass, linkText, img and alt strings. <TeamContent slides={slides} /> renders Swiper controls. WorkshopsContent and OpportunitiesContent each take no props. Their local state is confined to a single page.
+
+## SpeakerCard
+
+app/components/SpeakerCard.tsx takes person: Entry and optional featured: boolean. The directory and homepage share a single biography anchor with the speaker’s name in its accessible label. Its empty pseudo-element extends the target over the card. Do not nest additional controls. Featured cards use a compact horizontal layout through 760px. The homepage computes the total independently from the sample and places Explore All Speakers before the cards.

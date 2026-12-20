@@ -1,5 +1,7 @@
 # MSJ developer handover
 
+The original PDF, Word guide and modernization report document ca21f62. For current branch rules and UI, use the updated Markdown guides and [proposal screenshots](proposal/).
+
 - [How MSJ reaches a reader](ARCHITECTURE.md)
 - [Repository and route map](CODEBASE-GUIDE.md)
 - [Following a scientist through the site](SPEAKERS.md)
