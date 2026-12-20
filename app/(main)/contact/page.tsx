@@ -11,7 +11,7 @@ export default function ContactPage() {
     <>
       <section className="py-5 contact-section">
         <div className="container">
-          <h2 className="text-center">Get in Touch</h2>
+          <h1 className="text-center">Get in Touch</h1>
           {/* Formspree endpoint preserved exactly (plain HTML POST, no JS). */}
           <form
             className="mt-4"
@@ -59,32 +59,27 @@ export default function ContactPage() {
             <a
               href="https://x.com/Journey2Science"
               className="btn btn-outline-dark btn-social mx-1"
-            >
-              <i className="fa-brands fa-x-twitter"></i>
+             aria-label="x-twitter"><i className="fa-brands fa-x-twitter"></i>
             </a>
             <a
               href="https://www.linkedin.com/company/my-science-journey/"
               className="btn btn-outline-dark btn-social mx-1"
-            >
-              <i className="fab fa-linkedin-in"></i>
+             aria-label="linkedin-in"><i className="fab fa-linkedin-in"></i>
             </a>
             <a
               href="https://www.instagram.com/msj.2023?igsh=MTdzMjEyaHUwd2d1OQ%3D%3D&utm_source=qr"
               className="btn btn-outline-dark btn-social mx-1"
-            >
-              <i className="fab fa-instagram"></i>
+             aria-label="instagram"><i className="fab fa-instagram"></i>
             </a>
             <a
               href="https://www.facebook.com/profile.php?id=61563228813760"
               className="btn btn-outline-dark btn-social mx-1"
-            >
-              <i className="fa-brands fa-facebook-f"></i>
+             aria-label="facebook-f"><i className="fa-brands fa-facebook-f"></i>
             </a>
             <a
               href="https://www.tiktok.com/@msj05794?_t=8oLIpHzeXUf&_r=1"
               className="btn btn-outline-dark btn-social mx-1"
-            >
-              <i className="fa-brands fa-tiktok"></i>
+             aria-label="tiktok"><i className="fa-brands fa-tiktok"></i>
             </a>
           </div>
         </div>

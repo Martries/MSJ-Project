@@ -1,9 +1,12 @@
+import "@fontsource-variable/roboto/wght.css";
+import "@fontsource-variable/montserrat/wght.css";
 import type { Metadata } from "next";
 
 // Empty global stylesheet (kept so there's always a root-level global import).
 import "./globals.css";
 
 export const metadata: Metadata = {
+  robots: process.env.BRANCH === "demo" ? { index: false, follow: false } : undefined,
   metadataBase: new URL("https://mysciencejourney.com"),
   title: {
     default: "My Science Journey",
@@ -55,7 +58,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className="msj"><a className="skip" href="#content">Skip to content</a>{children}</body>
     </html>
   );
 }

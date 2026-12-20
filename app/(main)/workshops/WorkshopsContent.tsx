@@ -1,9 +1,8 @@
 "use client";
 
+import Photo from "@/app/components/Photo";
 import { useState } from "react";
 import Modal from "react-bootstrap/Modal";
-
-/* eslint-disable @next/next/no-img-element */
 
 const conference = {
   title: "MSJ at the Cancer Innovation & Future Leaders Conference 2026",
@@ -52,7 +51,7 @@ export default function WorkshopsContent() {
           <div className="past-workshop-card">
             <div className="workshop-images">
               {conferencePhotos.slice(0, 3).map(({ file, alt }) => (
-                <img key={file} src={conferenceImagePath + file} alt={alt} />
+                <Photo key={file} src={conferenceImagePath + file} alt={alt} />
               ))}
             </div>
             <div className="workshop-info">
@@ -81,7 +80,7 @@ export default function WorkshopsContent() {
 
         <div className="past-workshops-grid">
           <div className="past-workshop-card">
-            <img
+            <Photo
               className="workshop-flyer"
               src="/images/workshops/ss_updated_flier.jpeg"
               alt="Sickle Cell Disease Workshop Flyer"
@@ -120,9 +119,9 @@ export default function WorkshopsContent() {
           {/* Workshop 1 */}
           <div className="past-workshop-card">
             <div className="workshop-images">
-              <img src="/images/workshops/workshop1a.jpg" alt="Future Researchers Poster Summit" />
-              <img src="/images/workshops/workshop1b.jpg" alt="Future Researchers Poster Summit" />
-              <img src="/images/workshops/workshop1c.jpg" alt="Future Researchers Poster Summit" />
+              <Photo src="/images/workshops/workshop1a.jpg" alt="Future Researchers Poster Summit" />
+              <Photo src="/images/workshops/workshop1b.jpg" alt="Future Researchers Poster Summit" />
+              <Photo src="/images/workshops/workshop1c.jpg" alt="Future Researchers Poster Summit" />
             </div>
             <div className="workshop-info">
               <span className="workshop-tag">Science Communication</span>
@@ -143,9 +142,9 @@ export default function WorkshopsContent() {
           {/* Workshop 2 */}
           <div className="past-workshop-card reverse">
             <div className="workshop-images">
-              <img src="/images/workshops/workshop2a.jpg" alt="SCIJOURN-K Workshop" />
-              <img src="/images/workshops/workshop2b.jpg" alt="SCIJOURN-K Workshop" />
-              <img src="/images/workshops/workshop2c.jpg" alt="SCIJOURN-K Workshop" />
+              <Photo src="/images/workshops/workshop2a.jpg" alt="SCIJOURN-K Workshop" />
+              <Photo src="/images/workshops/workshop2b.jpg" alt="SCIJOURN-K Workshop" />
+              <Photo src="/images/workshops/workshop2c.jpg" alt="SCIJOURN-K Workshop" />
             </div>
             <div className="workshop-info">
               <span className="workshop-tag">Science Journalism</span>
@@ -166,9 +165,9 @@ export default function WorkshopsContent() {
           {/* Workshop 3 */}
           <div className="past-workshop-card">
             <div className="workshop-images">
-              <img src="/images/workshops/workshop3d.jpg" alt="ICRF Science Communication Workshop" />
-              <img src="/images/workshops/workshop3b.jpg" alt="ICRF Science Communication Workshop" />
-              <img src="/images/workshops/workshop3c.jpg" alt="ICRF Science Communication Workshop" />
+              <Photo src="/images/workshops/workshop3d.jpg" alt="ICRF Science Communication Workshop" />
+              <Photo src="/images/workshops/workshop3b.jpg" alt="ICRF Science Communication Workshop" />
+              <Photo src="/images/workshops/workshop3c.jpg" alt="ICRF Science Communication Workshop" />
             </div>
             <div className="workshop-info">
               <span className="workshop-tag">Cancer Research Symposium</span>
@@ -204,7 +203,7 @@ export default function WorkshopsContent() {
           <p className="modal-date">{conference.date}</p>
           <div className="modal-images conference-modal-images">
             {conferencePhotos.map(({ file, alt }) => (
-              <img key={file} src={conferenceImagePath + file} alt={alt} />
+              <Photo key={file} src={conferenceImagePath + file} alt={alt} />
             ))}
           </div>
           <p>
@@ -278,9 +277,9 @@ export default function WorkshopsContent() {
           <span className="modal-tag">Science Communication</span>
           <p className="modal-date">22nd January 2026 — Kenyatta University, Nairobi</p>
           <div className="modal-images">
-            <img src="/images/workshops/workshop1a.jpg" alt="Future Researchers Poster Summit" />
-            <img src="/images/workshops/workshop1b.jpg" alt="Future Researchers Poster Summit" />
-            <img src="/images/workshops/workshop1c.jpg" alt="Future Researchers Poster Summit" />
+            <Photo src="/images/workshops/workshop1a.jpg" alt="Future Researchers Poster Summit" />
+            <Photo src="/images/workshops/workshop1b.jpg" alt="Future Researchers Poster Summit" />
+            <Photo src="/images/workshops/workshop1c.jpg" alt="Future Researchers Poster Summit" />
           </div>
           <p>
             On 22 January 2026, <em>My Science Journey</em> (MSJ) was proud to participate in
@@ -331,9 +330,9 @@ export default function WorkshopsContent() {
           <span className="modal-tag">Science Journalism</span>
           <p className="modal-date">28th November 2025 — Royal Tulip Hotel, Nairobi</p>
           <div className="modal-images">
-            <img src="/images/workshops/workshop2a.jpg" alt="SCIJOURN-K Workshop" />
-            <img src="/images/workshops/workshop2b.jpg" alt="SCIJOURN-K Workshop" />
-            <img src="/images/workshops/workshop2c.jpg" alt="SCIJOURN-K Workshop" />
+            <Photo src="/images/workshops/workshop2a.jpg" alt="SCIJOURN-K Workshop" />
+            <Photo src="/images/workshops/workshop2b.jpg" alt="SCIJOURN-K Workshop" />
+            <Photo src="/images/workshops/workshop2c.jpg" alt="SCIJOURN-K Workshop" />
           </div>
           <p>
             On 28 November 2025, <em>My Science Journey</em> (MSJ) was proud to join the
@@ -387,11 +386,11 @@ export default function WorkshopsContent() {
           <span className="modal-tag">Cancer Research Symposium</span>
           <p className="modal-date">21st October 2025 — Kenyatta University, Nairobi</p>
           <div className="modal-images">
-            <img src="/images/workshops/workshop3d.jpg" alt="ICRF Science Communication Workshop" />
-            <img src="/images/workshops/workshop3b.jpg" alt="ICRF Science Communication Workshop" />
-            <img src="/images/workshops/workshop3c.jpg" alt="ICRF Science Communication Workshop" />
-            <img src="/images/workshops/workshop3e.jpg" alt="ICRF Science Communication Workshop" />
-            <img src="/images/workshops/workshop3a.jpg" alt="ICRF Science Communication Workshop" />
+            <Photo src="/images/workshops/workshop3d.jpg" alt="ICRF Science Communication Workshop" />
+            <Photo src="/images/workshops/workshop3b.jpg" alt="ICRF Science Communication Workshop" />
+            <Photo src="/images/workshops/workshop3c.jpg" alt="ICRF Science Communication Workshop" />
+            <Photo src="/images/workshops/workshop3e.jpg" alt="ICRF Science Communication Workshop" />
+            <Photo src="/images/workshops/workshop3a.jpg" alt="ICRF Science Communication Workshop" />
           </div>
           <p>
             On 21st October 2025, <em>My Science Journey</em> proudly partnered with{" "}
@@ -595,7 +594,7 @@ export default function WorkshopsContent() {
               },
             ].map((p) => (
               <div key={p.name} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
-                <img
+                <Photo
                   src={p.img}
                   alt={p.name}
                   style={{

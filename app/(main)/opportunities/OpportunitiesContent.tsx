@@ -114,8 +114,11 @@ const FILTERS = [
 ];
 
 export default function OpportunitiesContent() {
+  const [query,setQuery] = useState("");
   const [active, setActive] = useState("all");
 
+  const categories = CATEGORIES.filter(cat=>active==="all" || active===cat.key)
+    .map(cat=>({...cat,items:cat.items.filter(o=>(o.name+" "+o.desc).toLowerCase().includes(query.trim().toLowerCase()))}));
   return (
     <>
       {/* Hero */}
@@ -130,11 +133,13 @@ export default function OpportunitiesContent() {
       </section>
 
       {/* Filter Bar */}
-      <div className="filter-bar">
+      <div className="filter-bar tools">
+        <input type="search" placeholder="Search resources" aria-label="Search resources" value={query} onChange={e=>setQuery(e.target.value)}/>
         {FILTERS.map((f) => (
           <button
             key={f.key}
             className={`filter-btn${active === f.key ? " active" : ""}`}
+            aria-pressed={active===f.key}
             onClick={() => setActive(f.key)}
           >
             {f.label}
@@ -143,7 +148,10 @@ export default function OpportunitiesContent() {
       </div>
 
       <div className="opps-body">
-        {CATEGORIES.map((cat) => {
+        <p role="status">{categories.reduce((n,c)=>n+c.items.length,0)} resources found</p>
+        {categories.map((cat) => {
+          const items = cat.items;
+          if(!items.length) return null;
           const visible = active === "all" || active === cat.key;
           return (
             <div
@@ -160,7 +168,7 @@ export default function OpportunitiesContent() {
               </div>
               <div className={`section-divider ${cat.dividerClass}`}></div>
               <div className="opps-grid">
-                {cat.items.map((opp) => (
+                {items.map((opp) => (
                   <div key={opp.name} className={`opp-card${cat.cardColor ? " " + cat.cardColor : ""}`}>
                     <div className="opp-card-top">
                       <div className={`opp-logo-placeholder${cat.cardColor ? " " + cat.cardColor : ""}`}>

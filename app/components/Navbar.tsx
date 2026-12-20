@@ -28,14 +28,19 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/") || (href === "/speakers" && pathname.startsWith("/speakers-bio/"));
 
   return (
-    <nav className="navbar navbar-expand-lg bg-body-tertiary">
+    <nav onKeyDown={e=>{
+      if(open && e.key==="Escape"){
+        setOpen(false);
+        e.currentTarget.querySelector("button")?.focus();
+      }
+    }} className="navbar navbar-expand-lg bg-body-tertiary">
       <div className="container-fluid">
         <Link className="navbar-brand" id="top-logo" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/msjnew-logo.JPG" alt="Brand logo" height={100} />
+          <img src="/media/400/msjnew-logo.JPG.webp" alt="My Science Journey home" height={72} />
         </Link>
         <button
           className="navbar-toggler"
