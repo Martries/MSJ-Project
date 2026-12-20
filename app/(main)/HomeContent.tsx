@@ -17,6 +17,61 @@ type Testimonial = { img: string; alt: string; quote: React.ReactNode; details: 
 
 const TESTIMONIALS: Testimonial[] = [
   {
+    img: "/images/people/nicola-mulder.jpg",
+    alt: "Prof. Nicola Mulder",
+    quote: (
+      <>
+        I had the pleasure of supervising Ruth’s Masters project, which she pursued at Pwani
+        University. Her project entitled: Evaluating the accuracy of genotype imputation in
+        the major histocompatibility complex region in selected African populations provided
+        important insights into HLA imputation and we are incorporating some of the results
+        into our imputation service. Since then, I have followed Ruth’s activities, mostly
+        recently in “My Science Journey”, where I participated in one of the sessions. She is
+        proving herself as a leader and an inspiration to female scientists. I look forward to
+        continuing to watch her career develop.
+      </>
+    ),
+    details: (
+      <>
+        <span className="name">Prof. Nicola Mulder</span>
+        <span className="job">
+          Professor and Head of the Computational Biology Division, University of Cape Town
+        </span>
+      </>
+    ),
+  },
+  {
+    img: "/images/people/mantate-queeneth-mlotshwa.jpg",
+    alt: "Mantate Queeneth Mlotshwa",
+    quote: (
+      <>
+        I first met Ruth Nanjala in 2023, when I began my master’s at the University of Oxford,
+        and through AfOx, I quickly came to know her as one of the most beautiful people to work
+        with and have in your corner. Ruth has a rare ability to bring people together, energise
+        spaces, and make connection feel effortless.
+        <br />
+        <br />
+        Working alongside her during the 2024 Oxford Africa Conference, particularly on the
+        inaugural African Fashion Show I pioneered, showed me what a brilliant collaborator and
+        leader she is. Ruth creates room for people to thrive in their gifts, bringing out the
+        best in those around her.
+        <br />
+        <br />
+        Beyond her leadership, what makes Ruth truly special is how multifaceted she is. She
+        brings excellence, creativity, and intention to everything she does, moving across
+        different spaces and skills with exceptional brilliance. I’m grateful that Oxford
+        brought her into my life, not just as a colleague, but as a friend and sister. The
+        world deserves to experience all that Ruth brings to every space she enters.
+      </>
+    ),
+    details: (
+      <>
+        <span className="name">Mantate Queeneth Mlotshwa</span>
+        <span className="job">Strategy consultant, researcher, speaker and entrepreneur</span>
+      </>
+    ),
+  },
+  {
     img: "/images/speakers-images/39-Francis-Makokha.JPG",
     alt: "Dr.Francis Makokha",
     quote:
@@ -350,7 +405,11 @@ export default function HomeContent() {
       </div>
 
       {/* Testimonials */}
-      <section className="testimonial-container testimonial-gradient-background">
+      <section
+        id="testimonials"
+        className="testimonial-container testimonial-gradient-background"
+        aria-labelledby="testimonials-heading"
+      >
         <Swiper
           className="testimonial mySwiper"
           wrapperClass="testi-content"
@@ -362,7 +421,7 @@ export default function HomeContent() {
           navigation={{ nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }}
         >
           <div slot="container-start" className="testimonial-heading">
-            <h3>Testimonials</h3>
+            <h3 id="testimonials-heading">Testimonials</h3>
           </div>
 
           {TESTIMONIALS.map((t, i) => (
